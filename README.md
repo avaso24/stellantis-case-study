@@ -2,9 +2,9 @@
 
 This repository collects a current-state view of US new-vehicle demand and
 incentives using the [MarketCheck Cars API](https://docs.marketcheck.com/docs/get-started/api/introduction).
-The configured comparison set contains 18 nameplates: three Stellantis
-nameplates plus 15 Ford, Chevrolet, GMC, Toyota, Nissan, Honda, Hyundai, and
-Land Rover comparators.
+The configured comparison set contains 17 nameplates: three Stellantis
+nameplates plus 14 Ford, Chevrolet, GMC, Toyota, Honda, Hyundai, and Land Rover
+comparators.
 
 The extractor is intentionally small and uses only the Python standard
 library. It can run against MarketCheck's sandbox (sample data) or production
@@ -27,9 +27,9 @@ request hashes, logs, and cache filenames.
 
 The configured scope is in [`config/targets.json`](config/targets.json):
 
-- 18 configured nameplates, each resolved against active inventory when a
+- 17 configured nameplates, each resolved against active inventory when a
   matching make/model alias is available.
-- One nameplate-metrics row per configured nameplate: 18 rows in
+- One nameplate-metrics row per configured nameplate: 17 rows in
   `current_nameplate_metrics.csv`.
 - Powertrain cuts for Ram 1500, Jeep Grand Cherokee, and Jeep Wrangler. Up to
   four engine groups are retained per nameplate, so this output has at most 12
@@ -45,8 +45,10 @@ returned by MarketCheck for each nameplate and are written to the output:
   back to the active-search `num_found` when unavailable.
 - `sold_last_45_days`: vehicles sold during the MDS endpoint's trailing
   45-day window.
-- `price_observation_count` and `msrp_observation_count`: the number of
-  observations used by the active-search `stats=price,msrp` aggregates.
+- `active_sample_count`, `price_sample_count`, and `msrp_sample_count`: the
+  active-search inventory count and the number of observations used by the
+  `stats=price,msrp` aggregates. These are emitted for both overall and
+  powertrain rows; no low-sample flag columns are included in those CSVs.
 
 Rows with fewer than 30 active, price, or MSRP observations are marked with a
 quality flag. The 30-observation thresholds are quality checks, not filters:
