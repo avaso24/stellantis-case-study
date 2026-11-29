@@ -2,12 +2,15 @@
   "quality": {
     "min_active_inventory": 30,
     "min_price_count": 30,
-    "min_msrp_count": 30
+    "min_msrp_count": 30,
+    "high_volume_sales_threshold": 1000,
+    "high_volume_min_active_inventory": 100
   },
   "quota": {
     "monthly_call_budget": 400,
     "reserve_calls": 100,
-    "incentive_max_pages": 10
+    "incentive_max_pages": 10,
+    "last_reported_remaining_quota": 276
   },
   "powertrain": {
     "enabled_nameplates": [
@@ -18,23 +21,22 @@
     "max_engine_groups_per_nameplate": 4
   },
   "targets": [
-    {"brand": "RAM", "nameplate": "Ram 1500", "make_candidates": ["RAM", "Ram"], "model_candidates": ["1500", "Ram 1500 Pickup", "Ram 1500"]},
-    {"brand": "Jeep", "nameplate": "Jeep Grand Cherokee", "make_candidates": ["Jeep"], "model_candidates": ["Grand Cherokee"]},
-    {"brand": "Jeep", "nameplate": "Jeep Wrangler", "make_candidates": ["Jeep"], "model_candidates": ["Wrangler"]},
+    {"brand": "RAM", "nameplate": "Ram 1500", "make_candidates": ["RAM", "Ram"], "model_candidates": ["1500", "Ram 1500 Pickup", "Ram 1500"], "model_identifiers": ["Ram 1500 Pickup", "Ram 1500"], "model_notes": "Includes the two verified current Ram 1500 identifiers; Ram 1500 Classic remains a distinct legacy variant."},
+    {"brand": "Jeep", "nameplate": "Jeep Grand Cherokee", "make_candidates": ["Jeep"], "model_candidates": ["Grand Cherokee"], "model_identifiers": ["Grand Cherokee", "Grand Cherokee L", "Grand Cherokee WK"], "model_notes": "Includes verified Grand Cherokee family variants; Cherokee remains separate. No Grand Cherokee 4xe identifier was returned by the production model facet."},
+    {"brand": "Jeep", "nameplate": "Jeep Wrangler", "make_candidates": ["Jeep"], "model_candidates": ["Wrangler"], "model_identifiers": ["Wrangler 4-Door", "Wrangler 2-Door", "Wrangler 4xe", "Wrangler Unlimited", "Wrangler"], "model_notes": "Includes all verified Wrangler body-style, 4xe, Unlimited, and residual identifiers without double-counting via combined deduplicated queries."},
     {"brand": "Ford", "nameplate": "Ford F-150", "make_candidates": ["Ford"], "model_candidates": ["F-150"]},
     {"brand": "Chevrolet", "nameplate": "Chevrolet Silverado 1500", "make_candidates": ["Chevrolet"], "model_candidates": ["Silverado 1500"]},
     {"brand": "GMC", "nameplate": "GMC Sierra 1500", "make_candidates": ["GMC"], "model_candidates": ["Sierra 1500"]},
     {"brand": "Toyota", "nameplate": "Toyota Tundra", "make_candidates": ["Toyota"], "model_candidates": ["Tundra"]},
-    {"brand": "Nissan", "nameplate": "Nissan Titan", "make_candidates": ["Nissan"], "model_candidates": ["Titan"]},
     {"brand": "Ford", "nameplate": "Ford Explorer", "make_candidates": ["Ford"], "model_candidates": ["Explorer"]},
     {"brand": "Toyota", "nameplate": "Toyota Highlander", "make_candidates": ["Toyota"], "model_candidates": ["Highlander"]},
     {"brand": "Honda", "nameplate": "Honda Passport", "make_candidates": ["Honda"], "model_candidates": ["Passport"]},
     {"brand": "Chevrolet", "nameplate": "Chevrolet Blazer", "make_candidates": ["Chevrolet"], "model_candidates": ["Blazer"]},
     {"brand": "Hyundai", "nameplate": "Hyundai Santa Fe", "make_candidates": ["Hyundai"], "model_candidates": ["Santa Fe"]},
-    {"brand": "Ford", "nameplate": "Ford Bronco", "make_candidates": ["Ford"], "model_candidates": ["Bronco"]},
+    {"brand": "Ford", "nameplate": "Ford Bronco", "make_candidates": ["Ford"], "model_candidates": ["Bronco"], "model_identifiers": ["Bronco 4-Door", "Bronco 2-Door", "Bronco"], "model_notes": "Includes verified Bronco body-style and residual identifiers; Bronco Sport is a separate target."},
     {"brand": "Toyota", "nameplate": "Toyota 4Runner", "make_candidates": ["Toyota"], "model_candidates": ["4Runner"]},
     {"brand": "Land Rover", "nameplate": "Land Rover Defender", "make_candidates": ["Land Rover"], "model_candidates": ["Defender"]},
     {"brand": "Toyota", "nameplate": "Toyota Land Cruiser", "make_candidates": ["Toyota"], "model_candidates": ["Land Cruiser"]},
-    {"brand": "Ford", "nameplate": "Ford Bronco Sport", "make_candidates": ["Ford"], "model_candidates": ["Bronco Sport"]}
+    {"brand": "Ford", "nameplate": "Ford Bronco Sport", "make_candidates": ["Ford"], "model_candidates": ["Bronco Sport"], "model_identifiers": ["Bronco Sport"], "model_notes": "Kept separate from Bronco."}
   ]
 }

@@ -93,6 +93,9 @@ class ExtractorTests(unittest.TestCase):
         self.assertEqual(row["implied_daily_sales"], 100 / 45)
         self.assertEqual(row["implied_monthly_sales"], (100 / 45) * 30)
         self.assertAlmostEqual(row["implied_discount_pct"], (2000 / 42000) * 100)
+        self.assertEqual(row["active_sample_count"], 100)
+        self.assertEqual(row["price_sample_count"], 90)
+        self.assertEqual(row["msrp_sample_count"], 95)
         self.assertNotIn("market", row)
         self.assertNotIn("source_request_hash", row)
 
